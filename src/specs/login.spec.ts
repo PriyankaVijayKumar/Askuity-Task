@@ -4,7 +4,7 @@ import { users, PASSWORD } from "../data/users.ts";
 
 describe("Login", () => {
   beforeEach(async () => {
-    await browser.reloadSession();   // fresh state per test, which allows parallel runs
+    await browser.reloadSession(); // fresh state per test, which allows parallel runs
     await LoginPage.open();
   });
 

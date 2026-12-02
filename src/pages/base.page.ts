@@ -1,7 +1,6 @@
 import { $, browser } from "@wdio/globals";
 import { log } from "../utils/logger.js";
 
-
 export default class BasePage {
   constructor(protected path: string = "/") {}
 
@@ -15,12 +14,15 @@ export default class BasePage {
     await el.click();
   }
 
-  protected async type(el: ChainablePromiseElement, text: string): Promise<void> {
+  protected async type(
+    el: ChainablePromiseElement,
+    text: string,
+  ): Promise<void> {
     await el.waitForDisplayed();
     await el.setValue(text);
   }
 
-    get cartLink() {
+  get cartLink() {
     return $('[data-test="nav-cart"]');
   }
 
@@ -28,7 +30,7 @@ export default class BasePage {
     await this.click(this.cartLink);
   }
 
-    get cartBadge() {
+  get cartBadge() {
     return $('[data-test="cart-badge"]');
   }
 

@@ -7,7 +7,6 @@ import { catalog } from "../data/catalog.js";
 import { sumCents } from "../utils/money.js";
 import { cartTitle } from "../utils/format.js";
 
-
 describe("Cart", () => {
   beforeEach(async () => {
     await browser.reloadSession();
@@ -24,7 +23,9 @@ describe("Cart", () => {
 
     await expect(CartPage.container).toBeDisplayed();
     await expect(CartPage.emptyTitle).toHaveText("Your cart is empty");
-    await expect(CartPage.emptyMessage).toHaveText("Head back to the store and add some items.");
+    await expect(CartPage.emptyMessage).toHaveText(
+      "Head back to the store and add some items.",
+    );
     await expect(CartPage.continueShoppingLink).toBeDisplayed();
 
     await CartPage.continueShopping();
@@ -44,7 +45,9 @@ describe("Cart", () => {
     const expectedTotal = expectedSubtotal + expectedTax;
 
     console.log(`TC-C02: added "${first.name}" and "${last.name}"`);
-    console.log(`TC-C02: expected subtotal ${expectedSubtotal / 100}, tax ${expectedTax / 100}, total ${expectedTotal / 100}`);
+    console.log(
+      `TC-C02: expected subtotal ${expectedSubtotal / 100}, tax ${expectedTax / 100}, total ${expectedTotal / 100}`,
+    );
 
     expect(await ProductsPage.cartBadgeCount()).toBe(2);
 
@@ -53,9 +56,14 @@ describe("Cart", () => {
     await expect(CartPage.title).toHaveText(cartTitle(2));
 
     const rows = await CartPage.readRows();
-    expect(rows.map((r) => r.name).sort()).toEqual([first.name, last.name].sort());
+    expect(rows.map((r) => r.name).sort()).toEqual(
+      [first.name, last.name].sort(),
+    );
     for (const row of rows) {
-      expect({ name: row.name, qty: row.qty }).toEqual({ name: row.name, qty: 1 });
+      expect({ name: row.name, qty: row.qty }).toEqual({
+        name: row.name,
+        qty: 1,
+      });
     }
 
     expect(await CartPage.subtotalCents()).toBe(expectedSubtotal);
@@ -74,7 +82,9 @@ describe("Cart", () => {
       const expectedTax = Math.round(expectedSubtotal * catalog.taxRate);
 
       const rows = await CartPage.readRows();
-      console.log(`TC-C03: qty ${qty} -> row qty ${rows[0].qty}, badge ${await CartPage.cartBadgeCount()}, subtotal ${(await CartPage.subtotalCents()) / 100}`);
+      console.log(
+        `TC-C03: qty ${qty} -> row qty ${rows[0].qty}, badge ${await CartPage.cartBadgeCount()}, subtotal ${(await CartPage.subtotalCents()) / 100}`,
+      );
 
       expect(rows.length).toBe(1);
       expect(rows[0].qty).toBe(qty);
@@ -126,23 +136,29 @@ describe("Cart", () => {
     }
 
     // Our own calculation, from the prices on the products page.
-    const expectedSubtotal = sumCents(picks.map((p) => p.product.priceCents * p.qty));
+    const expectedSubtotal = sumCents(
+      picks.map((p) => p.product.priceCents * p.qty),
+    );
     const expectedTax = Math.round(expectedSubtotal * catalog.taxRate);
     const expectedTotal = expectedSubtotal + expectedTax;
     const totalQuantity = picks.reduce((sum, p) => sum + p.qty, 0);
 
     console.log(
-      `TC-C04: ${picks.map((p) => `${p.qty} x ${p.product.name} ($${p.product.priceCents / 100})`).join(" + ")}`
+      `TC-C04: ${picks.map((p) => `${p.qty} x ${p.product.name} ($${p.product.priceCents / 100})`).join(" + ")}`,
     );
     console.log(
-      `TC-C04: expected subtotal ${expectedSubtotal / 100}, tax ${expectedTax / 100}, total ${expectedTotal / 100}`
+      `TC-C04: expected subtotal ${expectedSubtotal / 100}, tax ${expectedTax / 100}, total ${expectedTotal / 100}`,
     );
 
     // Every row: right quantity, and line total = unit price x quantity.
     const rows = await CartPage.readRows();
     for (const pick of picks) {
       const row = rows.find((r) => r.name === pick.product.name);
-      expect({ name: pick.product.name, qty: row?.qty, line: row?.lineTotalCents }).toEqual({
+      expect({
+        name: pick.product.name,
+        qty: row?.qty,
+        line: row?.lineTotalCents,
+      }).toEqual({
         name: pick.product.name,
         qty: pick.qty,
         line: pick.product.priceCents * pick.qty,
@@ -186,7 +202,9 @@ describe("Cart", () => {
     const expectedTax = Math.round(expectedSubtotal * catalog.taxRate);
 
     const after = await CartPage.readRows();
-    console.log(`TC-C05: removed "${first.name}", remaining: ${after.map((r) => r.name).join(", ")}`);
+    console.log(
+      `TC-C05: removed "${first.name}", remaining: ${after.map((r) => r.name).join(", ")}`,
+    );
 
     expect(after.map((r) => r.name)).toEqual([last.name]);
     expect(await CartPage.cartBadgeCount()).toBe(1);

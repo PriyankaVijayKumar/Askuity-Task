@@ -1,0 +1,458 @@
+
+Execution of 6 workers started at 2026-12-02T20:35:43.607Z
+
+[0-0] RUNNING in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/accounts.spec.ts
+[0-1] RUNNING in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/cart.spec.ts
+[0-2] RUNNING in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/checkout.spec.ts
+[0-3] RUNNING in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/login.spec.ts
+[0-4] RUNNING in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/mobile.spec.ts
+[0-5] RUNNING in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/products.spec.ts
+[0-4] PASSED in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/mobile.spec.ts
+[0-5] [INFO ] 2026-12-02T20:35:51.449Z Opening /login
+[0-1] [INFO ] 2026-12-02T20:35:51.600Z Opening /login
+[0-2] [INFO ] 2026-12-02T20:35:51.804Z Opening /login
+[0-3] [INFO ] 2026-12-02T20:35:51.821Z Opening /login
+[0-0] [INFO ] 2026-12-02T20:35:51.934Z Opening /login
+[0-5] TC-P01: expected 12 items, found 12
+[0-0] TC-A01: badge on an empty cart = 1
+[0-0] Error in "Account scenario: count_echo (cart badge).TC-A01 [KNOWN BUG-005] an empty cart shows no cart badge"
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 1
+    at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/accounts.spec.ts:20:19)
+[0-3] [INFO ] 2026-12-02T20:35:57.672Z Opening /login
+[0-5] [INFO ] 2026-12-02T20:35:57.796Z Opening /login
+[0-0] [INFO ] 2026-12-02T20:35:57.853Z Opening /login
+[0-1] [INFO ] 2026-12-02T20:35:59.618Z Opening /login
+[0-2] TC-K01: items 1 x After Hours Hoodie + 2 x Trailmark Day Pack
+[0-2] TC-K01: expected subtotal 104.97, tax 8.4, total 113.37
+[0-5] TC-P02: "All categories" expected 12, found 12
+[0-3] [INFO ] 2026-12-02T20:36:02.401Z Opening /login
+[0-5] TC-P02: "Apparel" expected 5, found 5
+[0-0] TC-A02: after adding two products {"quantity":2,"badge":3,"title":"Your Cart (2 items)","productsBadge":3}
+[0-0] Error in "Account scenario: count_echo (cart badge).TC-A02 [KNOWN BUG-005] the cart badge equals the total quantity in the cart"
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Object {
+-   "badge": 2,
+-   "productsBadge": 2,
++   "badge": 3,
++   "productsBadge": 3,
+    "quantity": 2,
+    "title": "Your Cart (2 items)",
+  }
+    at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/accounts.spec.ts:47:25)
+[0-5] TC-P02: "Accessories" expected 4, found 4
+[0-1] TC-C02: added "After Hours Hoodie" and "Trailmark Day Pack"
+[0-1] TC-C02: expected subtotal 74.98, tax 6, total 80.98
+[0-2] [INFO ] 2026-12-02T20:36:03.992Z Opening /login
+[0-5] TC-P02: "Gear" expected 2, found 2
+[0-5] TC-P02: "Books" expected 1, found 1
+[0-0] [INFO ] 2026-12-02T20:36:05.321Z Opening /login
+[0-1] [INFO ] 2026-12-02T20:36:07.430Z Opening /login
+[0-5] [INFO ] 2026-12-02T20:36:07.884Z Opening /login
+[0-3] [INFO ] 2026-12-02T20:36:07.979Z Opening /login
+[0-0] [INFO ] 2026-12-02T20:36:11.136Z Opening /login
+[0-1] TC-C03: qty 1 -> row qty 1, badge 1, subtotal 44.99
+[0-5] [INFO ] 2026-12-02T20:36:12.932Z Opening /login
+[0-3] [INFO ] 2026-12-02T20:36:13.339Z Opening /login
+[0-2] TC-K02: badge after order = 2, cart page empty = false
+[0-2] Error in "Checkout.TC-K02 [KNOWN BUG-003] the cart is empty after the order is placed"
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Object {
+-   "badge": 0,
+-   "cartIsEmpty": true,
++   "badge": 2,
++   "cartIsEmpty": false,
+  }
+    at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/checkout.spec.ts:123:36)
+[0-1] TC-C03: qty 2 -> row qty 2, badge 2, subtotal 89.98
+[0-0] TC-A03: 12 of 12 products show the wrong picture: After Hours Hoodie, Bolt T-Shirt, Branch Point Decals, Bug Hunt Crew Socks, Daybreak Ceramic Mug, Gridline Journal, Little Trek Bodysuit, Nightline Safety Light, Side Quest Tee, Signal Path Field Guide, Summit Fleece, Trailmark Day Pack
+[0-0] Error in "Account scenario: lens_warp (image variation).TC-A03 [KNOWN BUG-006] every product shows its own picture on the products page"
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 14
+
+- Array []
++ Array [
++   "After Hours Hoodie",
++   "Bolt T-Shirt",
++   "Branch Point Decals",
++   "Bug Hunt Crew Socks",
++   "Daybreak Ceramic Mug",
++   "Gridline Journal",
++   "Little Trek Bodysuit",
++   "Nightline Safety Light",
++   "Side Quest Tee",
++   "Signal Path Field Guide",
++   "Summit Fleece",
++   "Trailmark Day Pack",
++ ]
+    at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/accounts.spec.ts:101:19)
+[0-0] FAILED in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/accounts.spec.ts
+[0-1] TC-C03: qty 3 -> row qty 3, badge 3, subtotal 134.97
+[0-2] [INFO ] 2026-12-02T20:36:15.540Z Opening /login
+[0-5] TC-P03: "Name: A to Z" -> After Hours Hoodie | Bolt T-Shirt | Branch Point Decals | Bug Hunt Crew Socks | Daybreak Ceramic Mug | Gridline Journal | Little Trek Bodysuit | Nightline Safety Light | Side Quest Tee | Signal Path Field Guide | Summit Fleece | Trailmark Day Pack
+[0-1] TC-C03: qty 2 -> row qty 2, badge 2, subtotal 89.98
+[0-3] PASSED in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/login.spec.ts
+[0-5] [INFO ] 2026-12-02T20:36:17.368Z Opening /login
+[0-1] [INFO ] 2026-12-02T20:36:17.545Z Opening /login
+[0-5] TC-P03: "Name: Z to A" -> Trailmark Day Pack | Summit Fleece | Signal Path Field Guide | Side Quest Tee | Nightline Safety Light | Little Trek Bodysuit | Gridline Journal | Daybreak Ceramic Mug | Bug Hunt Crew Socks | Branch Point Decals | Bolt T-Shirt | After Hours Hoodie
+[0-5] [INFO ] 2026-12-02T20:36:20.527Z Opening /login
+[0-2] [INFO ] 2026-12-02T20:36:21.537Z Opening /login
+[0-1] TC-C04: 1 x After Hours Hoodie ($44.99) + 2 x Gridline Journal ($12.99) + 3 x Trailmark Day Pack ($29.99)
+[0-1] TC-C04: expected subtotal 160.94, tax 12.88, total 173.82
+[0-5] TC-P03: "Price: Low to High" -> 4.99, 7.99, 8.99, 9.99, 12.99, 14.99, 15.99, 15.99, 24.99, 29.99, 44.99, 49.99
+[0-1] [INFO ] 2026-12-02T20:36:23.117Z Opening /login
+[0-5] [INFO ] 2026-12-02T20:36:24.325Z Opening /login
+[0-2] TC-K04: messages found {"firstName":false,"lastName":true,"postalCode":true}
+[0-2] Error in "Checkout.TC-K04 [KNOWN BUG-004] an empty shipping form shows a required message for each field and does not advance"
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 1
+
+  Object {
+-   "firstName": true,
++   "firstName": false,
+    "lastName": true,
+    "postalCode": true,
+  }
+    at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/checkout.spec.ts:160:19)
+[0-2] FAILED in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/checkout.spec.ts
+[0-1] TC-C05: removed "After Hours Hoodie", remaining: Trailmark Day Pack
+[0-5] TC-P03: "Price: High to Low" -> 4.99, 7.99, 8.99, 9.99, 12.99, 14.99, 15.99, 15.99, 24.99, 29.99, 44.99, 49.99
+[0-5] Error in "Products page.TC-P03 sorts correctly by "Price: High to Low""
+Error: expect(received).toEqual(expected) // deep equality
+
+- Expected  - 10
++ Received  + 10
+
+  Object {
+    "option": "Price: High to Low",
+    "order": Array [
+-     4999,
+-     4499,
+-     2999,
+-     2499,
++     499,
++     799,
++     899,
++     999,
++     1299,
++     1499,
+      1599,
+      1599,
+-     1499,
+-     1299,
+-     999,
+-     899,
+-     799,
+-     499,
++     2499,
++     2999,
++     4499,
++     4999,
+    ],
+  }
+    at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/products.spec.ts:52:43)
+[0-5] FAILED in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/products.spec.ts
+[0-1] [INFO ] 2026-12-02T20:36:26.922Z Opening /login
+[0-1] [INFO ] 2026-12-02T20:36:29.419Z Opening /login
+[0-1] PASSED in chrome(stable) - file:///Users/priyanka/Desktop/Askuity%20Assignment/morrow-qa/src/specs/cart.spec.ts
+
+ "spec" Reporter:
+------------------------------------------------------------------
+[chrome 158.0.8127.91 mac #0-4] Running: chrome (v158.0.8127.91) on mac
+[chrome 158.0.8127.91 mac #0-4] Session ID: a14762b72fc1c7af8015a2cda62c6087
+[chrome 158.0.8127.91 mac #0-4]
+[chrome 158.0.8127.91 mac #0-4] » src/specs/mobile.spec.ts
+[chrome 158.0.8127.91 mac #0-4] Mobile (phone size)
+[chrome 158.0.8127.91 mac #0-4]    - TC-M01 products page fits a phone screen and shows every product
+[chrome 158.0.8127.91 mac #0-4]    - TC-M02 adds products and shows the right cart total on a phone
+[chrome 158.0.8127.91 mac #0-4]    - TC-M03 completes checkout on a phone
+[chrome 158.0.8127.91 mac #0-4]
+[chrome 158.0.8127.91 mac #0-4] 3 skipped (170ms)
+------------------------------------------------------------------
+[chrome 158.0.8127.91 mac #0-0] Running: chrome (v158.0.8127.91) on mac
+[chrome 158.0.8127.91 mac #0-0] Session ID: 21ecb7356f5615dfa66356d576aa7225
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] » src/specs/accounts.spec.ts
+[chrome 158.0.8127.91 mac #0-0] Account scenario: count_echo (cart badge)
+[chrome 158.0.8127.91 mac #0-0]    ✖ TC-A01 [KNOWN BUG-005] an empty cart shows no cart badge
+[chrome 158.0.8127.91 mac #0-0]    ✖ TC-A02 [KNOWN BUG-005] the cart badge equals the total quantity in the cart
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] Account scenario: lens_warp (image variation)
+[chrome 158.0.8127.91 mac #0-0]    ✖ TC-A03 [KNOWN BUG-006] every product shows its own picture on the products page
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] 3 failing (25.6s)
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] 1) Account scenario: count_echo (cart badge) TC-A01 [KNOWN BUG-005] an empty cart shows no cart badge
+[chrome 158.0.8127.91 mac #0-0] expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 1
+[chrome 158.0.8127.91 mac #0-0] Error: expect(received).toBe(expected) // Object.is equality
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] Expected: 0
+[chrome 158.0.8127.91 mac #0-0] Received: 1
+[chrome 158.0.8127.91 mac #0-0]     at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/accounts.spec.ts:20:19)
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] 2) Account scenario: count_echo (cart badge) TC-A02 [KNOWN BUG-005] the cart badge equals the total quantity in the cart
+[chrome 158.0.8127.91 mac #0-0] expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Object {
+-   "badge": 2,
+-   "productsBadge": 2,
++   "badge": 3,
++   "productsBadge": 3,
+    "quantity": 2,
+    "title": "Your Cart (2 items)",
+  }
+[chrome 158.0.8127.91 mac #0-0] Error: expect(received).toEqual(expected) // deep equality
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] - Expected  - 2
+[chrome 158.0.8127.91 mac #0-0] + Received  + 2
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0]   Object {
+[chrome 158.0.8127.91 mac #0-0] -   "badge": 2,
+[chrome 158.0.8127.91 mac #0-0] -   "productsBadge": 2,
+[chrome 158.0.8127.91 mac #0-0] +   "badge": 3,
+[chrome 158.0.8127.91 mac #0-0] +   "productsBadge": 3,
+[chrome 158.0.8127.91 mac #0-0]     "quantity": 2,
+[chrome 158.0.8127.91 mac #0-0]     "title": "Your Cart (2 items)",
+[chrome 158.0.8127.91 mac #0-0]   }
+[chrome 158.0.8127.91 mac #0-0]     at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/accounts.spec.ts:47:25)
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] 3) Account scenario: lens_warp (image variation) TC-A03 [KNOWN BUG-006] every product shows its own picture on the products page
+[chrome 158.0.8127.91 mac #0-0] expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 14
+
+- Array []
++ Array [
++   "After Hours Hoodie",
++   "Bolt T-Shirt",
++   "Branch Point Decals",
++   "Bug Hunt Crew Socks",
++   "Daybreak Ceramic Mug",
++   "Gridline Journal",
++   "Little Trek Bodysuit",
++   "Nightline Safety Light",
++   "Side Quest Tee",
++   "Signal Path Field Guide",
++   "Summit Fleece",
++   "Trailmark Day Pack",
++ ]
+[chrome 158.0.8127.91 mac #0-0] Error: expect(received).toEqual(expected) // deep equality
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] - Expected  -  1
+[chrome 158.0.8127.91 mac #0-0] + Received  + 14
+[chrome 158.0.8127.91 mac #0-0]
+[chrome 158.0.8127.91 mac #0-0] - Array []
+[chrome 158.0.8127.91 mac #0-0] + Array [
+[chrome 158.0.8127.91 mac #0-0] +   "After Hours Hoodie",
+[chrome 158.0.8127.91 mac #0-0] +   "Bolt T-Shirt",
+[chrome 158.0.8127.91 mac #0-0] +   "Branch Point Decals",
+[chrome 158.0.8127.91 mac #0-0] +   "Bug Hunt Crew Socks",
+[chrome 158.0.8127.91 mac #0-0] +   "Daybreak Ceramic Mug",
+[chrome 158.0.8127.91 mac #0-0] +   "Gridline Journal",
+[chrome 158.0.8127.91 mac #0-0] +   "Little Trek Bodysuit",
+[chrome 158.0.8127.91 mac #0-0] +   "Nightline Safety Light",
+[chrome 158.0.8127.91 mac #0-0] +   "Side Quest Tee",
+[chrome 158.0.8127.91 mac #0-0] +   "Signal Path Field Guide",
+[chrome 158.0.8127.91 mac #0-0] +   "Summit Fleece",
+[chrome 158.0.8127.91 mac #0-0] +   "Trailmark Day Pack",
+[chrome 158.0.8127.91 mac #0-0] + ]
+[chrome 158.0.8127.91 mac #0-0]     at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/accounts.spec.ts:101:19)
+------------------------------------------------------------------
+[chrome 158.0.8127.91 mac #0-3] Running: chrome (v158.0.8127.91) on mac
+[chrome 158.0.8127.91 mac #0-3] Session ID: 5c71e660beb084b3e9938396c3a657f9
+[chrome 158.0.8127.91 mac #0-3]
+[chrome 158.0.8127.91 mac #0-3] » src/specs/login.spec.ts
+[chrome 158.0.8127.91 mac #0-3] Login
+[chrome 158.0.8127.91 mac #0-3]    ✓ logs in successfully as fern_signal
+[chrome 158.0.8127.91 mac #0-3]    ✓ logs in successfully as lens_warp
+[chrome 158.0.8127.91 mac #0-3]    ✓ logs in successfully as count_echo
+[chrome 158.0.8127.91 mac #0-3]    ✓ blocks the locked account
+[chrome 158.0.8127.91 mac #0-3]    ✓ rejects a wrong password
+[chrome 158.0.8127.91 mac #0-3]
+[chrome 158.0.8127.91 mac #0-3] 5 passing (27.2s)
+------------------------------------------------------------------
+[chrome 158.0.8127.91 mac #0-2] Running: chrome (v158.0.8127.91) on mac
+[chrome 158.0.8127.91 mac #0-2] Session ID: 94ab0526c19966ba6c31df983f70b347
+[chrome 158.0.8127.91 mac #0-2]
+[chrome 158.0.8127.91 mac #0-2] » src/specs/checkout.spec.ts
+[chrome 158.0.8127.91 mac #0-2] Checkout
+[chrome 158.0.8127.91 mac #0-2]    ✓ TC-K01 completes checkout end to end
+[chrome 158.0.8127.91 mac #0-2]    ✖ TC-K02 [KNOWN BUG-003] the cart is empty after the order is placed
+[chrome 158.0.8127.91 mac #0-2]    ✓ TC-K03 Continue Shopping on the confirmation page returns to the products with an empty cart
+[chrome 158.0.8127.91 mac #0-2]    ✖ TC-K04 [KNOWN BUG-004] an empty shipping form shows a required message for each field and does not advance
+[chrome 158.0.8127.91 mac #0-2]
+[chrome 158.0.8127.91 mac #0-2] 2 passing (35.9s)
+[chrome 158.0.8127.91 mac #0-2] 2 failing
+[chrome 158.0.8127.91 mac #0-2]
+[chrome 158.0.8127.91 mac #0-2] 1) Checkout TC-K02 [KNOWN BUG-003] the cart is empty after the order is placed
+[chrome 158.0.8127.91 mac #0-2] expect(received).toEqual(expected) // deep equality
+
+- Expected  - 2
++ Received  + 2
+
+  Object {
+-   "badge": 0,
+-   "cartIsEmpty": true,
++   "badge": 2,
++   "cartIsEmpty": false,
+  }
+[chrome 158.0.8127.91 mac #0-2] Error: expect(received).toEqual(expected) // deep equality
+[chrome 158.0.8127.91 mac #0-2]
+[chrome 158.0.8127.91 mac #0-2] - Expected  - 2
+[chrome 158.0.8127.91 mac #0-2] + Received  + 2
+[chrome 158.0.8127.91 mac #0-2]
+[chrome 158.0.8127.91 mac #0-2]   Object {
+[chrome 158.0.8127.91 mac #0-2] -   "badge": 0,
+[chrome 158.0.8127.91 mac #0-2] -   "cartIsEmpty": true,
+[chrome 158.0.8127.91 mac #0-2] +   "badge": 2,
+[chrome 158.0.8127.91 mac #0-2] +   "cartIsEmpty": false,
+[chrome 158.0.8127.91 mac #0-2]   }
+[chrome 158.0.8127.91 mac #0-2]     at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/checkout.spec.ts:123:36)
+[chrome 158.0.8127.91 mac #0-2]
+[chrome 158.0.8127.91 mac #0-2] 2) Checkout TC-K04 [KNOWN BUG-004] an empty shipping form shows a required message for each field and does not advance
+[chrome 158.0.8127.91 mac #0-2] expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 1
+
+  Object {
+-   "firstName": true,
++   "firstName": false,
+    "lastName": true,
+    "postalCode": true,
+  }
+[chrome 158.0.8127.91 mac #0-2] Error: expect(received).toEqual(expected) // deep equality
+[chrome 158.0.8127.91 mac #0-2]
+[chrome 158.0.8127.91 mac #0-2] - Expected  - 1
+[chrome 158.0.8127.91 mac #0-2] + Received  + 1
+[chrome 158.0.8127.91 mac #0-2]
+[chrome 158.0.8127.91 mac #0-2]   Object {
+[chrome 158.0.8127.91 mac #0-2] -   "firstName": true,
+[chrome 158.0.8127.91 mac #0-2] +   "firstName": false,
+[chrome 158.0.8127.91 mac #0-2]     "lastName": true,
+[chrome 158.0.8127.91 mac #0-2]     "postalCode": true,
+[chrome 158.0.8127.91 mac #0-2]   }
+[chrome 158.0.8127.91 mac #0-2]     at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/checkout.spec.ts:160:19)
+------------------------------------------------------------------
+[chrome 158.0.8127.91 mac #0-5] Running: chrome (v158.0.8127.91) on mac
+[chrome 158.0.8127.91 mac #0-5] Session ID: 10445a35e324a2dc413f39e11ba5bd92
+[chrome 158.0.8127.91 mac #0-5]
+[chrome 158.0.8127.91 mac #0-5] » src/specs/products.spec.ts
+[chrome 158.0.8127.91 mac #0-5] Products page
+[chrome 158.0.8127.91 mac #0-5]    ✓ TC-P01 shows the expected total item count
+[chrome 158.0.8127.91 mac #0-5]    ✓ TC-P02 filters by every category with the right count
+[chrome 158.0.8127.91 mac #0-5]    ✓ TC-P03a sort dropdown offers the four expected options
+[chrome 158.0.8127.91 mac #0-5]    ✓ TC-P03 sorts correctly by "Name: A to Z"
+[chrome 158.0.8127.91 mac #0-5]    ✓ TC-P03 sorts correctly by "Name: Z to A"
+[chrome 158.0.8127.91 mac #0-5]    ✓ TC-P03 sorts correctly by "Price: Low to High"
+[chrome 158.0.8127.91 mac #0-5]    ✖ TC-P03 sorts correctly by "Price: High to Low"
+[chrome 158.0.8127.91 mac #0-5]
+[chrome 158.0.8127.91 mac #0-5] 6 passing (37.9s)
+[chrome 158.0.8127.91 mac #0-5] 1 failing
+[chrome 158.0.8127.91 mac #0-5]
+[chrome 158.0.8127.91 mac #0-5] 1) Products page TC-P03 sorts correctly by "Price: High to Low"
+[chrome 158.0.8127.91 mac #0-5] expect(received).toEqual(expected) // deep equality
+
+- Expected  - 10
++ Received  + 10
+
+  Object {
+    "option": "Price: High to Low",
+    "order": Array [
+-     4999,
+-     4499,
+-     2999,
+-     2499,
++     499,
++     799,
++     899,
++     999,
++     1299,
++     1499,
+      1599,
+      1599,
+-     1499,
+-     1299,
+-     999,
+-     899,
+-     799,
+-     499,
++     2499,
++     2999,
++     4499,
++     4999,
+    ],
+  }
+[chrome 158.0.8127.91 mac #0-5] Error: expect(received).toEqual(expected) // deep equality
+[chrome 158.0.8127.91 mac #0-5]
+[chrome 158.0.8127.91 mac #0-5] - Expected  - 10
+[chrome 158.0.8127.91 mac #0-5] + Received  + 10
+[chrome 158.0.8127.91 mac #0-5]
+[chrome 158.0.8127.91 mac #0-5]   Object {
+[chrome 158.0.8127.91 mac #0-5]     "option": "Price: High to Low",
+[chrome 158.0.8127.91 mac #0-5]     "order": Array [
+[chrome 158.0.8127.91 mac #0-5] -     4999,
+[chrome 158.0.8127.91 mac #0-5] -     4499,
+[chrome 158.0.8127.91 mac #0-5] -     2999,
+[chrome 158.0.8127.91 mac #0-5] -     2499,
+[chrome 158.0.8127.91 mac #0-5] +     499,
+[chrome 158.0.8127.91 mac #0-5] +     799,
+[chrome 158.0.8127.91 mac #0-5] +     899,
+[chrome 158.0.8127.91 mac #0-5] +     999,
+[chrome 158.0.8127.91 mac #0-5] +     1299,
+[chrome 158.0.8127.91 mac #0-5] +     1499,
+[chrome 158.0.8127.91 mac #0-5]       1599,
+[chrome 158.0.8127.91 mac #0-5]       1599,
+[chrome 158.0.8127.91 mac #0-5] -     1499,
+[chrome 158.0.8127.91 mac #0-5] -     1299,
+[chrome 158.0.8127.91 mac #0-5] -     999,
+[chrome 158.0.8127.91 mac #0-5] -     899,
+[chrome 158.0.8127.91 mac #0-5] -     799,
+[chrome 158.0.8127.91 mac #0-5] -     499,
+[chrome 158.0.8127.91 mac #0-5] +     2499,
+[chrome 158.0.8127.91 mac #0-5] +     2999,
+[chrome 158.0.8127.91 mac #0-5] +     4499,
+[chrome 158.0.8127.91 mac #0-5] +     4999,
+[chrome 158.0.8127.91 mac #0-5]     ],
+[chrome 158.0.8127.91 mac #0-5]   }
+[chrome 158.0.8127.91 mac #0-5]     at Context.<anonymous> (/Users/priyanka/Desktop/Askuity Assignment/morrow-qa/src/specs/products.spec.ts:52:43)
+------------------------------------------------------------------
+[chrome 158.0.8127.91 mac #0-1] Running: chrome (v158.0.8127.91) on mac
+[chrome 158.0.8127.91 mac #0-1] Session ID: b8c03563658d90d0079be35115bef170
+[chrome 158.0.8127.91 mac #0-1]
+[chrome 158.0.8127.91 mac #0-1] » src/specs/cart.spec.ts
+[chrome 158.0.8127.91 mac #0-1] Cart
+[chrome 158.0.8127.91 mac #0-1]    ✓ TC-C01 shows the empty cart state and returns to shopping
+[chrome 158.0.8127.91 mac #0-1]    ✓ TC-C02 adds items from the top and bottom of the list and shows the right total
+[chrome 158.0.8127.91 mac #0-1]    ✓ TC-C03 increases and decreases quantity and keeps every count and amount in step
+[chrome 158.0.8127.91 mac #0-1]    ✓ TC-C04 validates pricing: subtotal + tax = total for several products and quantities
+[chrome 158.0.8127.91 mac #0-1]    ✓ TC-C05 removes one of two items and updates the counts and amounts
+[chrome 158.0.8127.91 mac #0-1]    ✓ TC-C06 removing the last item returns the cart to the empty state
+[chrome 158.0.8127.91 mac #0-1]    ✓ TC-C07 clicking minus at quantity 1 removes the item and shows the empty cart
+[chrome 158.0.8127.91 mac #0-1]
+[chrome 158.0.8127.91 mac #0-1] 7 passing (42.4s)
+
+
+Spec Files:	 3 passed, 3 failed, 6 total (100% completed) in 00:00:47  
+

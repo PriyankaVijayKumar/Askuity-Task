@@ -13,15 +13,33 @@ class CheckoutPage extends BasePage {
     super("/checkout");
   }
 
-  get container() { return $('[data-test="checkout-page"]'); }
-  get title() { return $('[data-test="checkout-title"]'); }
-  get form() { return $('[data-test="checkout-form"]'); }
-  get firstNameInput() { return $('[data-test="checkout-first-name"]'); }
-  get lastNameInput() { return $('[data-test="checkout-last-name"]'); }
-  get postalCodeInput() { return $('[data-test="checkout-postal-code"]'); }
-  get continueButton() { return $('[data-test="continue-to-summary"]'); }
-  get previewPanel() { return $('[data-test="cart-preview-summary"]'); }
-  get previewTotal() { return $('[data-test="preview-total"]'); }
+  get container() {
+    return $('[data-test="checkout-page"]');
+  }
+  get title() {
+    return $('[data-test="checkout-title"]');
+  }
+  get form() {
+    return $('[data-test="checkout-form"]');
+  }
+  get firstNameInput() {
+    return $('[data-test="checkout-first-name"]');
+  }
+  get lastNameInput() {
+    return $('[data-test="checkout-last-name"]');
+  }
+  get postalCodeInput() {
+    return $('[data-test="checkout-postal-code"]');
+  }
+  get continueButton() {
+    return $('[data-test="continue-to-summary"]');
+  }
+  get previewPanel() {
+    return $('[data-test="cart-preview-summary"]');
+  }
+  get previewTotal() {
+    return $('[data-test="preview-total"]');
+  }
 
   async fillShippingForm(info: ShippingInfo) {
     await this.type(this.firstNameInput, info.firstName);
@@ -37,7 +55,7 @@ class CheckoutPage extends BasePage {
     return this.previewPanel.getText();
   }
 
-    async formText(): Promise<string> {
+  async formText(): Promise<string> {
     return this.form.getText();
   }
 

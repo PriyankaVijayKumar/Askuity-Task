@@ -4,14 +4,14 @@ import { toCents } from "../utils/money.js";
 
 class ProductsPage extends BasePage {
   constructor() {
-    super("/");   // the products page is at the root URL in this app
+    super("/"); // the products page is at the root URL in this app
   }
 
   get cards() {
     return $$('[data-test="inventory-item"]');
   }
 
-   get categorySelect() {
+  get categorySelect() {
     return $('[data-test="filter-category"]');
   }
 
@@ -20,19 +20,21 @@ class ProductsPage extends BasePage {
   }
 
   async waitForLoaded() {
-    await browser.waitUntil(async () => await (this.cards).length > 0, {
+    await browser.waitUntil(async () => (await this.cards.length) > 0, {
       timeoutMsg: "No product cards rendered",
     });
   }
 
   async cardCount() {
-    return (this.cards).length;
+    return this.cards.length;
   }
 
-    async categoryNames(): Promise<string[]> {
+  async categoryNames(): Promise<string[]> {
     return browser.execute((selector: string) => {
       const select = document.querySelector(selector) as HTMLSelectElement;
-      return Array.from(select.options).map((o) => (o.textContent ?? "").trim());
+      return Array.from(select.options).map((o) =>
+        (o.textContent ?? "").trim(),
+      );
     }, '[data-test="filter-category"]');
   }
 
@@ -45,7 +47,7 @@ class ProductsPage extends BasePage {
         last = n;
         return stable;
       },
-      { interval: 300, timeoutMsg: "Product grid did not settle" }
+      { interval: 300, timeoutMsg: "Product grid did not settle" },
     );
   }
 
@@ -54,28 +56,38 @@ class ProductsPage extends BasePage {
     await this.settle();
   }
 
-   async sortOptionNames(): Promise<string[]> {
+  async sortOptionNames(): Promise<string[]> {
     return browser.execute((selector: string) => {
       const select = document.querySelector(selector) as HTMLSelectElement;
-      return Array.from(select.options).map((o) => (o.textContent ?? "").trim());
+      return Array.from(select.options).map((o) =>
+        (o.textContent ?? "").trim(),
+      );
     }, '[data-test="sort-select"]');
   }
 
   async selectSort(label: string) {
     await this.sortSelect.selectByVisibleText(label);
-     await this.settleOrder();
+    await this.settleOrder();
   }
 
   async readNames(): Promise<string[]> {
-    return browser.execute((selector: string) =>
-      Array.from(document.querySelectorAll(selector)).map((e) => (e.textContent ?? "").trim()),
-      '[data-test="inventory-item-name"]');
+    return browser.execute(
+      (selector: string) =>
+        Array.from(document.querySelectorAll(selector)).map((e) =>
+          (e.textContent ?? "").trim(),
+        ),
+      '[data-test="inventory-item-name"]',
+    );
   }
 
   async readPricesCents(): Promise<number[]> {
-    const texts: string[] = await browser.execute((selector: string) =>
-      Array.from(document.querySelectorAll(selector)).map((e) => (e.textContent ?? "").trim()),
-      '[data-test="inventory-item-price"]');
+    const texts: string[] = await browser.execute(
+      (selector: string) =>
+        Array.from(document.querySelectorAll(selector)).map((e) =>
+          (e.textContent ?? "").trim(),
+        ),
+      '[data-test="inventory-item-price"]',
+    );
     return texts.map(toCents);
   }
 
@@ -83,21 +95,28 @@ class ProductsPage extends BasePage {
   async addToCart(index: number) {
     const cards = await this.cards;
     const card = cards[index];
-    const name = (await card.$('[data-test="inventory-item-name"]').getText()).trim();
-    const priceText = await card.$('[data-test="inventory-item-price"]').getText();
+    const name = (
+      await card.$('[data-test="inventory-item-name"]').getText()
+    ).trim();
+    const priceText = await card
+      .$('[data-test="inventory-item-price"]')
+      .getText();
 
     const before = await this.cartBadgeCount();
     await this.click(card.$('[data-test^="add-to-cart"]'));
 
     // The button only says "Added!" for a moment, so wait for the badge number to go up instead.
-    await browser.waitUntil(async () => (await this.cartBadgeCount()) > before, {
-      timeoutMsg: `Cart badge did not increase after adding "${name}"`,
-    });
+    await browser.waitUntil(
+      async () => (await this.cartBadgeCount()) > before,
+      {
+        timeoutMsg: `Cart badge did not increase after adding "${name}"`,
+      },
+    );
 
     return { name, priceCents: toCents(priceText) };
   }
 
-    // Waits until the order of product names stops changing between two reads.
+  // Waits until the order of product names stops changing between two reads.
   async settleOrder() {
     let last = "";
     await browser.waitUntil(
@@ -107,7 +126,10 @@ class ProductsPage extends BasePage {
         last = signature;
         return stable;
       },
-      { interval: 300, timeoutMsg: "Product order did not settle after sorting" }
+      {
+        interval: 300,
+        timeoutMsg: "Product order did not settle after sorting",
+      },
     );
   }
 }

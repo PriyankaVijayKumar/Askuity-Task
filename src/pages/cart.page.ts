@@ -15,50 +15,90 @@ class CartPage extends BasePage {
   }
 
   // Empty cart
-  get container() { return $('[data-test="cart-page"]'); }
-  get emptyTitle() { return $('[data-test="cart-empty-title"]'); }
-  get emptyMessage() { return $('[data-test="cart-empty-message"]'); }
-  get continueShoppingLink() { return $('[data-test="continue-shopping"]'); }
+  get container() {
+    return $('[data-test="cart-page"]');
+  }
+  get emptyTitle() {
+    return $('[data-test="cart-empty-title"]');
+  }
+  get emptyMessage() {
+    return $('[data-test="cart-empty-message"]');
+  }
+  get continueShoppingLink() {
+    return $('[data-test="continue-shopping"]');
+  }
 
   // Cart with items
-  get title() { return $('[data-test="cart-title"]'); }
-  get subtotal() { return $('[data-test="cart-subtotal"]'); }
-  get tax() { return $('[data-test="cart-tax"]'); }
-  get total() { return $('[data-test="cart-total"]'); }
-  get checkoutButton() { return $('[data-test="checkout-button"]'); }
-  get continueShoppingFromSummary() { return $('[data-test="continue-shopping-link"]'); }
+  get title() {
+    return $('[data-test="cart-title"]');
+  }
+  get subtotal() {
+    return $('[data-test="cart-subtotal"]');
+  }
+  get tax() {
+    return $('[data-test="cart-tax"]');
+  }
+  get total() {
+    return $('[data-test="cart-total"]');
+  }
+  get checkoutButton() {
+    return $('[data-test="checkout-button"]');
+  }
+  get continueShoppingFromSummary() {
+    return $('[data-test="continue-shopping-link"]');
+  }
 
   async continueShopping() {
     await this.click(this.continueShoppingLink);
   }
 
-    async proceedToCheckout() {
+  async proceedToCheckout() {
     await this.click(this.checkoutButton);
   }
 
   // Reads every cart row in one step, so the values all come from the same moment.
   async readRows(): Promise<CartRow[]> {
     const raw = await browser.execute(() =>
-      Array.from(document.querySelectorAll('[data-test="cart-item"]')).map((row) => ({
-        name: row.querySelector('[data-test="cart-item-name"]')?.textContent?.trim() ?? "",
-        unit: row.querySelector('[data-test="cart-item-price"]')?.textContent?.trim() ?? "",
-        qty: row.querySelector('[data-test^="quantity-item"]')?.textContent?.trim() ?? "",
-        lineTotal: row.querySelector('[data-test^="cart-item-total"]')?.textContent?.trim() ?? "",
-      }))
+      Array.from(document.querySelectorAll('[data-test="cart-item"]')).map(
+        (row) => ({
+          name:
+            row
+              .querySelector('[data-test="cart-item-name"]')
+              ?.textContent?.trim() ?? "",
+          unit:
+            row
+              .querySelector('[data-test="cart-item-price"]')
+              ?.textContent?.trim() ?? "",
+          qty:
+            row
+              .querySelector('[data-test^="quantity-item"]')
+              ?.textContent?.trim() ?? "",
+          lineTotal:
+            row
+              .querySelector('[data-test^="cart-item-total"]')
+              ?.textContent?.trim() ?? "",
+        }),
+      ),
     );
     return raw.map((r) => ({
       name: r.name,
-      unitCents: toCents(r.unit),          // "$44.99 each" -> 4499
+      unitCents: toCents(r.unit), // "$44.99 each" -> 4499
       qty: parseInt(r.qty, 10),
       lineTotalCents: toCents(r.lineTotal),
     }));
   }
 
-  async subtotalCents() { return toCents(await this.subtotal.getText()); }
-  async taxCents() { return toCents(await this.tax.getText()); }
-  async totalCents() { return toCents(await this.total.getText()); }
+  async subtotalCents() {
+    return toCents(await this.subtotal.getText());
+  }
+  async taxCents() {
+    return toCents(await this.tax.getText());
+  }
+  async totalCents() {
+    return toCents(await this.total.getText());
+  }
 
-    get rows() {
+  get rows() {
     return $$('[data-test="cart-item"]');
   }
 
@@ -77,16 +117,23 @@ class CartPage extends BasePage {
     await this.click(rows[index].$(`[data-test^="${direction}-qty-item"]`));
 
     // Wait for the row to show the new quantity instead of using a fixed sleep.
-    await browser.waitUntil(async () => (await this.quantity(index)) === expected, {
-      timeoutMsg: `Quantity did not change from ${before} to ${expected}`,
-    });
+    await browser.waitUntil(
+      async () => (await this.quantity(index)) === expected,
+      {
+        timeoutMsg: `Quantity did not change from ${before} to ${expected}`,
+      },
+    );
   }
 
-  increase(index = 0) { return this.changeQuantity(index, "increase"); }
-  decrease(index = 0) { return this.changeQuantity(index, "decrease"); }
+  increase(index = 0) {
+    return this.changeQuantity(index, "increase");
+  }
+  decrease(index = 0) {
+    return this.changeQuantity(index, "decrease");
+  }
 
-    async rowCount(): Promise<number> {
-    return (this.rows).length;
+  async rowCount(): Promise<number> {
+    return this.rows.length;
   }
 
   // Clicks the trash icon on the row at the given position (0 = first row).
@@ -100,13 +147,12 @@ class CartPage extends BasePage {
     });
   }
 
-    // Clicks minus without waiting for the quantity to change.
+  // Clicks minus without waiting for the quantity to change.
   // Used when the click is expected to remove the row (quantity 1).
   async clickDecrease(index = 0) {
-    const rows =await this.rows;
+    const rows = await this.rows;
     await this.click(rows[index].$('[data-test^="decrease-qty-item"]'));
   }
 }
-
 
 export default new CartPage();
