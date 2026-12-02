@@ -1,4 +1,4 @@
-# Morrow Supply: UI Test Automation
+#  UI Test Automation
 
 Automated UI tests for the Morrow Supply practice store, written with WebdriverIO and TypeScript and run in Chrome.
 
