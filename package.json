@@ -8,9 +8,15 @@
     "@wdio/local-runner": "^9.21.0",
     "@wdio/mocha-framework": "^9.21.0",
     "@wdio/spec-reporter": "^9.20.0",
-    "expect-webdriverio": "^5.5.0"
+    "@wdio/types": "^10.2.0",
+    "expect-webdriverio": "^5.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
   },
-  "scripts": {
-    "wdio": "wdio run ./wdio.conf.ts"
+    "scripts": {
+    "wdio": "wdio run ./wdio.conf.ts",
+    "test": "wdio run ./wdio.conf.ts",
+    "test:mobile": "MOBILE=true wdio run ./wdio.conf.ts",
+    "test:headless": "HEADLESS=true wdio run ./wdio.conf.ts"
   }
 }

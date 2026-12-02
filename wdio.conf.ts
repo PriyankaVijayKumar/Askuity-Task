@@ -1,3 +1,4 @@
+const isMobile = process.env.MOBILE === "true";
 export const config: WebdriverIO.Config = {
   //
   // ====================
@@ -49,9 +50,26 @@ export const config: WebdriverIO.Config = {
   // Sauce Labs platform configurator - a great tool to configure your capabilities:
   // https://saucelabs.com/platform/platform-configurator
   //
+
   capabilities: [
     {
       browserName: "chrome",
+      browserVersion: "stable",
+      "goog:chromeOptions": {
+        args: [
+          "--disable-notifications",
+          ...(process.env.HEADLESS === "true" ? ["--headless=new"] : []),
+        ],
+        ...(isMobile
+          ? {
+              mobileEmulation: {
+                deviceMetrics: { width: 390, height: 844, pixelRatio: 3 },
+                userAgent:
+                  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148",
+              },
+            }
+          : {}),
+      },
     },
   ],
 
@@ -62,7 +80,7 @@ export const config: WebdriverIO.Config = {
   // Define all options that are relevant for the WebdriverIO instance here
   //
   // Level of logging verbosity: trace | debug | info | warn | error | silent
-  logLevel: "info",
+  logLevel: "warn",
   //
   // Set specific log levels per logger
   // loggers:
@@ -86,7 +104,7 @@ export const config: WebdriverIO.Config = {
   // with `/`, the base url gets prepended, not including the path portion of your baseUrl.
   // If your `url` parameter starts without a scheme or `/` (like `some/path`), the base url
   // gets prepended directly.
-  // baseUrl: 'http://localhost:8080',
+   baseUrl: 'https://qa-task--oyettijon.replit.app/login',
   //
   // Default timeout for all waitFor* commands.
   waitforTimeout: 10000,
